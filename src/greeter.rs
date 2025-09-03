@@ -4,4 +4,12 @@
 
 pub trait Greeter {
     fn greet(&self) -> String;
+
+    fn name(&self) -> &str {
+        "Unknown"
+    }
+
+    fn get_age(&self) -> u32 {
+        3000
+    }
 }
