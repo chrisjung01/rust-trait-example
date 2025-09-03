@@ -20,12 +20,20 @@ fn main() {
     println!("{}", person.greet());
     println!("{}", robot.greet());
 
+    // Using the generic function
     print_age_of_entity(&person);
     print_age_of_entity(&robot);
+
+    // Using the trait bound function
+    loud_hello(&person);
 }
 
 fn print_age_of_entity(entity: &impl Greeter) {
     println!("Name: {}", entity.name());
     println!("Age: {}", entity.get_age());
     println!("------------------")
+}
+
+fn loud_hello<T: Greeter>(entity: &T) {
+    println!("{}", entity.greet().to_uppercase());
 }
