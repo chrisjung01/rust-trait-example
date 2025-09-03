@@ -6,16 +6,19 @@ pub struct RemoteDatasource {
 }
 
 impl DataRepository for RemoteDatasource {
-    fn save(&self, data: &str) -> bool {
-        todo!()
+    fn save(&mut self, data: &str) -> bool {
+        println!("Saving data to remote: {}", data);
+        true
     }
 
     fn load(&self, id: u32) -> Option<String> {
-        todo!()
+        println!("Loading data with id: {} from remote", id);
+        Some(format!("Data from remote with id: {}", id))
     }
 
     fn delete(&self, id: u32) -> bool {
-        todo!()
+        println!("Deleting data with id: {} from remote", id);
+        true
     }
 
     fn info(&self) -> String {

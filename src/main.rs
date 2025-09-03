@@ -13,6 +13,7 @@ fn main() {
     let local_datasource = LocalStorage {
         path: String::from("/data/storage"),
         capacity: 1024,
+        data: vec![],
     };
 
     let remote_datasource = RemoteDatasource {
