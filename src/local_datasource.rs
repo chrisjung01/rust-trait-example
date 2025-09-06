@@ -1,5 +1,3 @@
-use std::fmt::format;
-
 use crate::data_repository::DataRepository;
 
 pub struct LocalStorage {
@@ -22,8 +20,16 @@ impl DataRepository for LocalStorage {
         }
     }
 
-    fn delete(&self, id: u32) -> bool {
-        todo!()
+    fn delete(&mut self, id: u32) -> bool {
+        if (id as usize) < self.data.len() {
+            // In a real implementation, you would remove the item from storage.
+            // Here we just simulate the deletion.
+            self.data[id as usize].clear();
+            println!("Data with id: {} deleted.", id);
+            true
+        } else {
+            false
+        }
     }
 
     fn info(&self) -> String {

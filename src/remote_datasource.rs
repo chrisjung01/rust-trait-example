@@ -16,7 +16,7 @@ impl DataRepository for RemoteDatasource {
         Some(format!("Data from remote with id: {}", id))
     }
 
-    fn delete(&self, id: u32) -> bool {
+    fn delete(&mut self, id: u32) -> bool {
         println!("Deleting data with id: {} from remote", id);
         true
     }
