@@ -40,8 +40,8 @@ pub trait DataRepository {
     fn info(&self) -> String {
         String::from("This is a data repository.")
     }
-}```
-
+}
+```
 
 And here is an example of how to implement the trait for a struct.
 The `impl DataRepository for LocalStorage` block provides concrete implementations for each method defined in the `DataRepository` trait.
